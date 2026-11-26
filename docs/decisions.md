@@ -7,3 +7,4 @@ One line per choice that affects results. Newest at the bottom.
 | 2026-11-26 | Cluster once before training; clusters fixed during federated rounds (option 1) | simpler and easier to defend; reclustering kept as optional extra | Danilo |
 | 2026-11-26 | Start with Beijing data; synthetic data added last through the same pipeline | get familiar with real data first; method code stays data-agnostic | Danilo |
 | 2026-11-26 | 11 graph variables: PM2.5, PM10, SO2, NO2, CO, O3, TEMP, PRES, DEWP, RAIN, WSPM | numeric variables only; wind direction is categorical | Danilo |
+| 2026-11-27 | Daily averages instead of hourly: rows closer to independent and no time-of-day effects | hourly rows are strongly autocorrelated (NOTEARS assumes independence); daily cycles (temperature, O3, traffic) are averaged away; ~1,400 rows per station is enough for 11 variables | Danilo |
