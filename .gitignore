@@ -1,0 +1,21 @@
+# data and results (re-created by scripts)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+results/figures/*
+results/tables/*
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# local agent settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
