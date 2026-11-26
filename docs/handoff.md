@@ -13,12 +13,13 @@ Open problems / questions for teammate:
 -
 ```
 
-## 2026-11-27, Danilo (step 1A)
+## 2026-11-27, Danilo (step 1 complete)
 Done:
-- Beijing download script works: 12 stations × 35,064 rows, 18 columns.
-- requirements.txt pinned (numpy, pandas, ucimlrepo).
+- Step 1 complete: 12 clean station DataFrames saved to data/processed/.
+- Download (01_load_beijing.py) + clean (02_clean_beijing.py): daily averages, missing rows dropped, per-station z-score standardization.
+- 1,320–1,451 days per station, 11 variables.
 Next:
-- Step 1B: clean the data (handle missing values, parse datetime, normalise).
+- Step 2: run NOTEARS on 1–2 stations and inspect the learned graph.
 Open problems / questions for teammate:
 -
 
