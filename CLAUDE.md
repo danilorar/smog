@@ -16,7 +16,8 @@ Research question: does fusing stations with similar structure beat one shared n
 - Beijing Multi-Site Air Quality (UCI id 501): 12 stations, hourly, Mar 2013 to Feb 2017.
 - 11 variables: PM2.5, PM10, SO2, NO2, CO, O3, TEMP, PRES, DEWP, RAIN, WSPM.
 - Drop rows with missing values.
-- Add lags 1, 2, 3 h for every variable, plus season and day/night.
+- Add lag 1 h for the 6 pollutants, RAIN and WSPM (no lags for TEMP, PRES, DEWP), plus season
+  and day/night: 21 nodes. Reasons in `docs/decisions.md`.
 - PCA to find redundant features.
 - Split in time: first 3 years train, last year test.
 - Discretize with K-Means, fitted on the training years only.
@@ -25,8 +26,8 @@ Research question: does fusing stations with similar structure beat one shared n
 
 1. Local learning per station: bootstrap samples, hill climbing with BIC on each,
    keep arrows found in at least 85% of runs.
-2. Constraints (blacklist): season and day/night are root nodes; a lag-3 node cannot have
-   a lag-1 or lag-2 node as parent. If violated, update blacklist and relearn.
+2. Constraints (blacklist): season and day/night are root nodes; a lag-1 node cannot have
+   a current-hour node as parent (no arrows back in time). If violated, update blacklist and relearn.
 3. Fit probability tables by maximum likelihood (counts).
 4. Cluster stations: K-Medoids, distance = SHD between CPDAGs. Fallback: K-Means on the data.
 5. Merge per cluster: majority vote, remove arrows that create cycles. Alternative: Puerta et al.

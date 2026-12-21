@@ -13,6 +13,23 @@ Open problems / questions for teammate:
 -
 ```
 
+## 2026-12-21, Danilo (new plan, data ready, PCA done)
+The plan changed: discrete Bayesian networks per station instead of NOTEARS. Read CLAUDE.md first;
+the November entries below describe the old plan.
+
+Done:
+- 01_downloads.py + 02_clean.py: hourly data, rows with missing values dropped, lags, season and day/night added.
+- Split in time: train Mar 2013 - Feb 2016, test Mar 2016 - Feb 2017, 12 stations each.
+- data.ipynb: histograms of the 11 variables. RAIN is 0 in 96% of the training hours.
+- 03_pca.py: PCA and correlations. Led to keeping lag 1 only, 21 nodes (see decisions.md).
+Next:
+- Change 02_clean.py to the 21 nodes; it still creates lags 1-3 for all variables.
+- Discretize with K-Means, fitted on the training years only.
+Open problems / questions for teammate:
+- RAIN: K-Means bins will not work well with 96% zeros. Use rain yes/no instead?
+- How many K-Means bins per variable?
+- Who takes which part?
+
 ## 2026-11-27, Danilo (step 1 complete)
 Done:
 - Step 1 complete: 12 clean station DataFrames saved to data/processed/.

@@ -14,7 +14,8 @@ Choices that affect our results. One section per topic, so we can both edit with
 
 ## Lags (step 3)
 - Why Lags: Pollution builds over hours, so past values help explain current ones. An arrow from a lag to a current value can only point forward in time, which helps the graph get directions right. 
-- Kept lag 1 only (previous hour). Lags 2-3 were nearly copies of lag 1 (r ~ 0.97).
+- Kept lag 1 only (previous hour). For pollutants, lag 2 is close to a copy of lag 1 (r = 0.94-0.97).
+  For WSPM (0.77) and RAIN (0.29) it is not; we drop lags 2-3 there too, to keep the network small.
 - Dropped all lags of TEMP/PRES/DEWP (r > 0.98, they barely change per hour).
 - Result: 21 nodes instead of 46. Source: scripts/03_pca.py
 
