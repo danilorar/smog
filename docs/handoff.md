@@ -12,6 +12,17 @@ Next:
 Open problems / questions for teammate:
 -
 ```
+## 2026-12-21, Sebastian (no Push acess, Started working on k-means and preprocessing)
+I have mostly focused on reproducing the Fereiras paper
+
+Done:
+- Discretized all features for hours i used morning, afternoon and night, I used 3 centroids for k-means (same as Feirera)
+Next: 
+- Clean up the code
+- Divide the data set into training and testing, this should be done even before doing k-means
+- possibly do a chi-square test of independece to see if station id is a needed feature, but for that we need to decide what feature we are aiming to predict.
+Open problems / questions for teammate: 
+- Do we use wind direction, it is already discretized and it might turn out to be useful, no pca has been done on this feature. 
 
 ## 2026-12-21, Danilo (new plan, data ready, PCA done)
 The plan changed: discrete Bayesian networks per station instead of NOTEARS. Read CLAUDE.md first;
