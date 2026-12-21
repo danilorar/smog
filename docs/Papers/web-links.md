@@ -1,0 +1,2 @@
+- For implementing GMM: https://medium.com/@gallettilance/gmm-clustering-from-scratch-a8d06a47c77d
+- 

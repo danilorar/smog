@@ -1,27 +1,49 @@
-# NOCLUE
+# Smog: clustered Bayesian networks for Beijing air quality
 
-**NOCLUE: No Data Shared, Graphs Compared**
-NOTEARS for Clustered Learning across Unshared Environments.
-SSY317 Advanced Probabilistic ML (Chalmers), pair project.
+SSY317 Advanced Probabilistic ML (Chalmers), pair project (Sebastian Musikka, Danilo Rameschandra).
+Based on Ferreira et al. (Bayesian networks for rainfall in Rio de Janeiro).
 
 ## The project in three lines
 
-1. Each station learns a causal graph W with NOTEARS on its own private data.
-2. The server clusters the stations ONCE, before training, on their local graphs (PCA + GMM fitted with EM).
-3. Federated NOTEARS rounds then run within each fixed cluster: stations send gradients, never data.
+1. Each station learns its own discrete Bayesian network (hill climbing + BIC, bootstrap consensus).
+2. The stations are clustered on their networks (K-Medoids with SHD on CPDAGs).
+3. Networks are merged per cluster (majority vote, or Puerta et al. fusion) and compared to local and pooled networks.
 
-Data: Beijing Multi-Site Air Quality (UCI id 501, 12 stations, 11 variables) first;
-synthetic stations with known graphs added last, through the same pipeline.
+Research question: does fusing stations with similar structure beat one shared network or purely local learning?
+
+## Data and preprocessing
+
+- Beijing Multi-Site Air Quality (UCI id 501): 12 stations, hourly, Mar 2013 to Feb 2017.
+- 11 variables: PM2.5, PM10, SO2, NO2, CO, O3, TEMP, PRES, DEWP, RAIN, WSPM.
+- Drop rows with missing values.
+- Add lags 1, 2, 3 h for every variable, plus season and day/night.
+- PCA to find redundant features.
+- Split in time: first 3 years train, last year test.
+- Discretize with K-Means, fitted on the training years only.
+
+## Method steps
+
+1. Local learning per station: bootstrap samples, hill climbing with BIC on each,
+   keep arrows found in at least 85% of runs.
+2. Constraints (blacklist): season and day/night are root nodes; a lag-3 node cannot have
+   a lag-1 or lag-2 node as parent. If violated, update blacklist and relearn.
+3. Fit probability tables by maximum likelihood (counts).
+4. Cluster stations: K-Medoids, distance = SHD between CPDAGs. Fallback: K-Means on the data.
+5. Merge per cluster: majority vote, remove arrows that create cycles. Alternative: Puerta et al.
+   Each station then fits the merged structure's tables on its own data (no raw data shared).
+6. Evaluate on the test year: hide one variable at a time and predict it. Compare local, cluster
+   and pooled networks with ROC, accuracy, precision, recall, F1.
 
 ## How to work with me (most important)
 
-- I write the code myself. Guide me **one step at a time**; do not implement whole scripts or
-  create files unless I ask for that specific file.
+- I write the code myself. Guide me **one step at a time** and show code as short snippets I can
+  copy line by line. Do not implement whole scripts or create files unless I ask for that file.
 - When I bring code, fix syntax and clean it up, but keep my structure and naming.
 - I find terminal output hard to read. After anything runs, give a **short plain-language summary**:
   what ran, what the key numbers mean, and whether it looks right.
 - Explaining code: link each line to its job, with a tiny input and expected output.
 - Explaining maths: everyday question first, one small numeric example, then the general formula.
+- Keep answers simple.
 
 ## Folders
 
@@ -31,34 +53,31 @@ synthetic stations with known graphs added last, through the same pipeline.
 | `scripts/` | small runnable scripts, numbered in order (`01_...py`) |
 | `data/raw/`, `data/processed/` | downloaded and cleaned data; not committed |
 | `results/figures/`, `results/tables/` | outputs used in the report |
-| `docs/` | shared notes between teammates (see below) |
+| `docs/` | shared notes between teammates |
 
 ## Code rules
 
-- Python 3.11 with numpy, pandas, scikit-learn.
-- Method code (NOTEARS, federated rounds, clustering, metrics) takes a list of station tables
-  and contains nothing Beijing-specific, so synthetic data can be swapped in later.
+- Python 3.12 with numpy, pandas, scikit-learn, pgmpy (structure learning, BIC, inference).
+- Method code (learning, clustering, merging, evaluation) takes a list of station tables and
+  contains nothing Beijing-specific.
+
 ## Reproducibility (required by the course)
 
-The submitted code must recreate every figure and table value in the report, so a TA can check them easily.
-
-- Every figure and table in the report is made by a script in `scripts/`, never by hand or only in a notebook.
-- Scripts save their output to `results/figures/` or `results/tables/`, named after the script
-  (e.g. `03_shd_vs_difference.png` comes from `03_...py`).
+- Every figure and table in the report is made by a script in `scripts/`.
+- Scripts save output to `results/figures/` or `results/tables/`, named after the script.
 - Every random step takes a fixed `seed`, set at the top of each script.
-- Data is downloaded by a script, not by hand; nothing in `data/` is edited manually.
-- Package versions are pinned in `requirements.txt`.
-- The README (written at the end) lists, for each figure and table in the report, the one command that recreates it.
+- Data is downloaded by a script; nothing in `data/` is edited by hand.
+- Package versions pinned in `requirements.txt`.
+- The README (written at the end) lists one command per figure and table.
 
 ## Working as a pair
 
-AI agents do not share memory between our computers, so these committed files are the shared memory:
-
-- `docs/handoff.md`: read it at the start of every session; add an entry at the top when stopping.
-- `docs/decisions.md`: one line for every choice that affects results (lambda, threshold, number of clusters, preprocessing).
+- `docs/handoff.md`: read at the start of every session; add an entry at the top when stopping.
+- `docs/decisions.md`: one line per choice that affects results (bootstrap count, 85% threshold,
+  number of K-Means bins, number of clusters, PCA cut-off).
 
 Git: one branch per task (`name/short-task`), small commits, pull request before merging to `main`.
 
 ## Deadlines
 
-Proposal 3 Dec 2026 · Presentation 11-15 Jan 2027 · Report and code 17 Jan 2027
+Presentation 11-15 Jan 2027 · Report and code 17 Jan 2027

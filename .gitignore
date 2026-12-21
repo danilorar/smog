@@ -19,3 +19,9 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# editor settings and caches (.vscode/browse.vc.db is over 1 GB)
+.vscode/
+
+# paper PDFs: copyrighted, and this repo is public (share links in web-links.md)
+docs/Papers/*.pdf

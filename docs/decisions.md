@@ -1,12 +1,25 @@
-# Decision log
+# Decisions
 
-One line per choice that affects results. Newest at the bottom.
+Choices that affect our results. One section per topic, so we can both edit without clashing.
 
-| Date | Decision | Why | Who |
-| --- | --- | --- | --- |
-| 2026-11-26 | Cluster once before training; clusters fixed during federated rounds (option 1) | simpler and easier to defend; reclustering kept as optional extra | Danilo |
-| 2026-11-26 | Start with Beijing data; synthetic data added last through the same pipeline | get familiar with real data first; method code stays data-agnostic | Danilo |
-| 2026-11-26 | 11 graph variables: PM2.5, PM10, SO2, NO2, CO, O3, TEMP, PRES, DEWP, RAIN, WSPM | numeric variables only; wind direction is categorical | Danilo |
-| 2026-11-27 | Daily averages instead of hourly: rows closer to independent and no time-of-day effects | hourly rows are strongly autocorrelated (NOTEARS assumes independence); daily cycles (temperature, O3, traffic) are averaged away; ~1,400 rows per station is enough for 11 variables | Danilo |
-| 2026-11-27 | Rows with any missing value dropped; each station standardized independently (z-score) | NOTEARS has no missing-value handling; per-station standardization removes location/season offsets so graphs are comparable across stations | Danilo |
-| 2026-11-27 | Keep all days regardless of how many complete hours they contain | 5–13% of hourly rows dropped per station; remaining days range 1,320–1,451 per station (out of 1,461 max); no station loses more than 10% of days. Optional improvement: drop days with fewer than 18 complete hours to reduce noise — not done now | Danilo |
+- **New choice:** copy the template at the bottom into a new section.
+- **Changed your mind:** edit the section and update the date. Git keeps the old version.
+- **Not agreed yet:** write "Status: open" and discuss it before building on it.
+
+## Hourly data (step 2)
+- Decision: use hourly rows, not daily averages.
+- Why: the method now uses discrete Bayesian networks with hourly lags and a day/night variable, which only make sense on hourly rows.
+- Source: scripts/02_clean.py
+- Who / when: Danilo, 2026-12-20
+
+## Lags (step 3)
+- Why Lags: Pollution builds over hours, so past values help explain current ones. An arrow from a lag to a current value can only point forward in time, which helps the graph get directions right. 
+- Kept lag 1 only (previous hour). Lags 2-3 were nearly copies of lag 1 (r ~ 0.97).
+- Dropped all lags of TEMP/PRES/DEWP (r > 0.98, they barely change per hour).
+- Result: 21 nodes instead of 46. Source: scripts/03_pca.py
+
+## Template (copy this, keep it last)
+- Decision:
+- Why:
+- Source:
+- Who / when:
