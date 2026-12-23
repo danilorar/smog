@@ -12,6 +12,17 @@ Next:
 Open problems / questions for teammate:
 -
 ```
+## 2026-12-24, Sebastian (Using bnlearn to learn causal structure)
+I fixed the preprocessing and started using bnleanr to find the causal structure. I choose PM2.5 as the feature we want to predict.
+
+Done:
+- Copied the strategy used by Feirera, the only thing left is to implement a bootstrap method.
+
+Open problems / questions for teammate:
+- Do we use wind direction it is already discretized but we might want to lower the amount of possible states
+- From your data analysis you found that Rain occurence is not that useful, do we remove it or use it as the feature we want to predict?.
+- The algorithm is quite slow and it takes quite som time to run one iteration. If we were to bootstrap for hundreds of iterations as done in Feirera it would take time, it also seems like the bnlearn implementation is deterministic (I'll look into it).
+   
 ## 2026-12-21, Sebastian (no Push acess, Started working on k-means and preprocessing)
 I have mostly focused on reproducing the Fereiras paper
 
